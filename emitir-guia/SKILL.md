@@ -25,10 +25,13 @@ web.** Reglas comunes completas: [reglas.md](reglas.md).
    origen, su cliente y sus productos. Un pedido o una cotización no sirven de
    origen: primero se convierten en venta.
 2. **Traslado entre locales:** el traslado se crea en la pantalla de
-   FactuSmart; la skill no lo crea. Pide su número (NTA…) y úsalo tal cual.
+   FactuSmart; la skill no lo crea. Ninguna herramienta lista los traslados:
+   si dice «el último traslado» o no da el número, pídele el número (NTA…)
+   en el mismo mensaje de las preguntas de abajo y úsalo tal cual. Si ese
+   traslado ya tiene guía, el servidor lo dice al preparar.
 3. Para ver guías anteriores (por ejemplo, el transportista habitual):
-   `buscar_documento` con `tipo` = `guia`. Úsalo solo para proponer, nunca
-   para asumir.
+   `buscar_documento` con `tipo` = `guia` y el nombre del cliente o el número
+   de la guía **sin la serie**. Úsalo solo para proponer, nunca para asumir.
 
 ## Qué preguntar (un solo mensaje)
 
@@ -63,6 +66,7 @@ dijo el usuario), `peso_kg`, `bultos`, `transporte` (`privado`, `m1l` o
 3. Muestra `resumen_texto` tal cual y espera.
 4. Con «sí»: `confirmar_accion` con el `token`, una vez.
 5. Informa el número de la guía y el enlace al PDF que devuelva el servidor.
+   No digas que SUNAT la aceptó: `confirmar_accion` no trae ese estado.
 
 ## Resumen y confirmación
 
@@ -79,8 +83,9 @@ dijo el usuario), `peso_kg`, `bultos`, `transporte` (`privado`, `m1l` o
 | Falta placa, DNI o RUC del transportista | Pídelo según el tipo de transporte elegido |
 | El documento de origen no existe | «No encontré <número>. ¿Me confirmas el número?» |
 | Guías no activadas en la empresa | Repite el motivo del servidor; se activa en FactuSmart |
-| Sin permiso para registrar | Que un administrador active la casilla en Integraciones ▸ Webhooks ▸ API para IA |
-| `confirmar_accion` falla o no responde | No reintentes: busca con `buscar_documento` (`tipo` = `guia`) si se emitió |
+| El traslado o la venta ya tiene guía | Repite el motivo del servidor (trae el número de la guía). No emitas otra |
+| No tienes `emitir_guia` entre tus herramientas | La conexión es de solo consulta: que un administrador active la casilla en Integraciones ▸ Webhooks ▸ API para IA |
+| `confirmar_accion` falla o no responde | No reintentes: busca con `buscar_documento` (`tipo` = `guia`, número sin la serie) si se emitió |
 
 ## Nunca hagas
 

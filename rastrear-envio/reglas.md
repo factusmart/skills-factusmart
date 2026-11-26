@@ -60,10 +60,20 @@ operación y devuelven un `token` y un `resumen_texto`.
   palabras y qué hacer. No lo disfraces ni lo inventes.
 - **Nunca reintentes a ciegas** una confirmación que falló o no respondió.
   Primero consulta si se hizo (`buscar_comprobante`, `buscar_documento`).
-- Si la llave o conexión no tiene permiso para registrar, no puedes registrar
-  ni emitir: dile que un administrador active «Permitir que la IA registre y
-  emita por mí» (al crear la llave o al aprobar la conexión, en Integraciones ▸
-  Webhooks ▸ API para IA).
+- `buscar_comprobante` acepta el número con serie (`B001-297`).
+  `buscar_documento` **no**: búscalo solo con el número, sin la serie
+  (`96776` para la guía T001-96776, `99757` para NV01-99757). Con la serie
+  responde «0 encontrados» aunque exista.
+- **Conexión de solo consulta.** Si la herramienta de escritura que necesitas
+  (`emitir_comprobante`, `crear_producto`, `registrar_compra_sire`,
+  `emitir_guia`) **no aparece** en tu lista de herramientas (o el servidor
+  responde «Herramienta desconocida»), la llave o conexión solo puede
+  consultar. No puedes registrar ni emitir: dile que un administrador active
+  «Permitir que la IA registre y emita por mí» (al crear la llave o al aprobar
+  la conexión, en Integraciones ▸ Webhooks ▸ API para IA).
+- Si la conexión responde «Token vencido», «Llave inválida o revocada» o algo
+  parecido, no puedes seguir: dile que vuelva a conectar FactuSmart o cree una
+  llave nueva. No le pidas la llave.
 
 ## 6. Montos y fechas
 

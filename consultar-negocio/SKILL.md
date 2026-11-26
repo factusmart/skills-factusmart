@@ -22,7 +22,7 @@ confirmación y no cambian nada.
 | ¿Cuánto gané? (ganancia total) | `obtener_ganancia_del_periodo` |
 | ¿Qué producto deja más o menos margen? | `obtener_rentabilidad_por_producto` |
 | ¿Cómo voy mes a mes? ¿Entra más de lo que sale? | `obtener_flujo_de_caja` (siempre los últimos 6 meses) |
-| ¿Quién me debe y está vencido? | `obtener_cuentas_por_cobrar_vencidas` |
+| ¿Quién me debe y está vencido? ¿Cuánto me deben? | `obtener_cuentas_por_cobrar_vencidas` (ver trampa abajo) |
 | ¿A quién le debo y está vencido? | `obtener_cuentas_por_pagar_vencidas` |
 | ¿Qué falta reponer? ¿Qué está en cero? | `obtener_alertas_de_stock` |
 | ¿Qué no se mueve? ¿Qué se vende más rápido? | `obtener_rotacion_de_inventario` |
@@ -44,8 +44,16 @@ Trampas que hay que evitar:
   el local del usuario es `stock_en_su_local`.
 - Ganancia y rentabilidad usan el costo actual del producto: el margen es
   aproximado. Dilo si el negocio cambia precios de compra seguido.
-- Facturas y boletas: `buscar_comprobante`. Notas de venta, cotizaciones,
-  pedidos y guías: `buscar_documento`.
+- **Cuentas por cobrar:** solo trae lo **vencido** (no lo que aún no vence) y
+  como máximo **20 documentos**. Si `total_documentos_vencidos` es 20, la
+  lista está cortada y `monto_total_vencido` es solo de esos 20: dilo así
+  («al menos S/ X vencido, en los 20 más antiguos») y no lo presentes como el
+  total. Para la deuda completa de un cliente, `buscar_cliente`
+  (`deuda_pendiente`, `deuda_vencida`). Los días de atraso son los de
+  `vencio_el` hasta hoy; ignora el signo si viene negativo.
+- Facturas y boletas: `buscar_comprobante` (acepta `B001-297`). Notas de
+  venta, cotizaciones, pedidos y guías: `buscar_documento`, con el número
+  **sin la serie** (`99757`, no `NV01-99757`).
 
 ## Fechas y sucursales
 

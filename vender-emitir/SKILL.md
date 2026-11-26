@@ -22,6 +22,9 @@ web.** Reglas comunes completas: [reglas.md](reglas.md).
    cuál. Si no existe, ofrece crearlo con `crear_producto` (ver abajo).
 2. Si nombró al cliente o dio RUC/DNI: `buscar_cliente`. Necesitas el
    `cliente_id` y el nombre tal cual. Si salen varios, pregunta cuál.
+3. **Clientes varios** (sin nombre ni documento): no lo busques. Llama
+   `emitir_comprobante` **sin** `cliente_id` ni `cliente_nombre`. Solo vale
+   para boleta.
 
 ## Qué preguntar (un solo mensaje)
 
@@ -46,8 +49,10 @@ Ejemplo:
    `resumen_texto`.
 2. Muestra `resumen_texto` tal cual y espera.
 3. Con «sí»: `confirmar_accion` con el `token`, una vez.
-4. Informa el número del comprobante (`resultado.numero`), el total y el
-   enlace al PDF (`resultado.pdf`).
+4. Informa el número del comprobante (`resultado.numero`), el total (el del
+   resumen que confirmó: `confirmar_accion` no lo repite) y el enlace al PDF
+   (`resultado.pdf`). Para decir si SUNAT lo aceptó, consúltalo antes con
+   `buscar_comprobante` (`estado_sunat`); no lo afirmes sin consultarlo.
 
 ## Resumen y confirmación
 
@@ -86,7 +91,7 @@ Pide nombre y precio de venta (no los inventes). Llama `crear_producto`
 | Venta a crédito o con descuento | «Por ahora eso se hace desde la pantalla de venta.» |
 | Empresa en producción no habilitada | Repite el mensaje del servidor y sugiere la pantalla |
 | Stock insuficiente | Muestra la observación; si falla al confirmar, informa el motivo |
-| Sin permiso para registrar | Que un administrador active la casilla en Integraciones ▸ Webhooks ▸ API para IA |
+| No tienes `emitir_comprobante` entre tus herramientas | La conexión es de solo consulta: que un administrador active la casilla en Integraciones ▸ Webhooks ▸ API para IA |
 | `confirmar_accion` falla o no responde | No reintentes: busca con `buscar_comprobante` si se emitió |
 
 ## Nunca hagas

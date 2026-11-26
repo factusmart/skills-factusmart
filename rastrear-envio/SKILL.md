@@ -20,7 +20,8 @@ web** ni en la página de la agencia. Reglas comunes completas:
   (ENV-…), número de seguimiento u orden de la agencia, comprobante asociado,
   o nombre o DNI del destinatario. Si el usuario ya dio uno, consulta directo.
 - Si dio un número de guía, ubícala primero con `buscar_documento`
-  (`tipo` = `guia`) para saber el cliente.
+  (`tipo` = `guia`, el número **sin la serie**: `96776`, no `T001-96776`)
+  para saber el cliente.
 
 ## Qué preguntar (un solo mensaje)
 

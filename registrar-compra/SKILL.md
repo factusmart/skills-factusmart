@@ -83,7 +83,7 @@ Ejemplo:
 | SIRE no configurado o sin acceso | Repite el motivo del servidor; se configura en FactuSmart |
 | La compra ya estaba registrada | Informa el dato del servidor; no la dupliques |
 | Pago con caja sin caja abierta | Repite el motivo; ofrece dejarla `pendiente` |
-| Sin permiso para registrar | Que un administrador active la casilla en Integraciones ▸ Webhooks ▸ API para IA |
+| No tienes `registrar_compra_sire` entre tus herramientas | La conexión es de solo consulta: que un administrador active la casilla en Integraciones ▸ Webhooks ▸ API para IA |
 | `confirmar_accion` falla o no responde | No reintentes: vuelve a listar pendientes y mira si sigue ahí |
 
 ## Nunca hagas
